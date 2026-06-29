@@ -1,0 +1,37 @@
+<h2>Add Task</h2>
+
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+
+  <label>Title</label><br>
+  <input type="text" formControlName="title">
+
+  <div *ngIf="taskForm.controls['title'].invalid && taskForm.controls['title'].touched">
+    <small style="color:red;">Title is required</small>
+  </div>
+
+  <br><br>
+
+  <label>Description</label><br>
+  <textarea formControlName="description"></textarea>
+
+  <div *ngIf="taskForm.controls['description'].invalid && taskForm.controls['description'].touched">
+    <small style="color:red;">Description is required</small>
+  </div>
+
+  <br><br>
+
+  <label>Status</label><br>
+
+  <select formControlName="status">
+    <option value="Pending">Pending</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Completed">Completed</option>
+  </select>
+
+  <br><br>
+
+  <button type="submit" [disabled]="taskForm.invalid">
+    Save Task
+  </button>
+
+</form>
